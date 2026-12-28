@@ -116,12 +116,20 @@ public sealed class EditorController
 
     public void SetFontMetrics(double fontSize, double? charWidth = null, double? lineHeight = null)
     {
+        SetFontMetricsInternal(fontSize, charWidth, lineHeight);
+        NotifyChanged();
+    }
+
+    public void SetMeasuredFontMetrics(double fontSize, double charWidth, double lineHeight) =>
+        SetFontMetricsInternal(fontSize, charWidth, lineHeight);
+
+    private void SetFontMetricsInternal(double fontSize, double? charWidth, double? lineHeight)
+    {
         FontSize = Math.Clamp(fontSize, 9.0, 32.0);
         LineHeight = lineHeight ?? Math.Round(FontSize * 1.57, 1);
         CharWidth = charWidth ?? (FontSize * 0.60);
         UpdateGutterWidth();
         ClampScroll();
-        NotifyChanged();
     }
 
     public void SetViewport(double width, double height)

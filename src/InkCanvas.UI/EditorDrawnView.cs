@@ -180,10 +180,10 @@ public sealed class EditorDrawnView : DrawnView
 
         if (Math.Abs(_measuredFontSize - controller.FontSize) > 0.01)
         {
+            _measuredFontSize = controller.FontSize;
             var sample = canvas.GetStringSize("MMMMMMMMMM", MonoFont, fontSize);
             var charW = sample.Width > 0 ? sample.Width / 10.0 : controller.FontSize * 0.60;
-            controller.SetFontMetrics(controller.FontSize, charW, Math.Round(controller.FontSize * 1.58, 1));
-            _measuredFontSize = controller.FontSize;
+            controller.SetMeasuredFontMetrics(controller.FontSize, charW, Math.Round(controller.FontSize * 1.58, 1));
         }
 
         controller.SetViewport(bounds.Width, bounds.Height);
