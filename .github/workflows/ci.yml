@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  core-and-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Restore Core and Tests
+        run: dotnet restore tests/InkCanvas.Tests/InkCanvas.Tests.csproj
+
+      - name: Build Core and Run Tests
+        run: dotnet test tests/InkCanvas.Tests/InkCanvas.Tests.csproj -c Release --no-restore
+
+      - name: Restore and Build UI Library
+        run: |
+          dotnet restore src/InkCanvas.UI/InkCanvas.UI.csproj
+          dotnet build src/InkCanvas.UI/InkCanvas.UI.csproj -c Release --no-restore
+
+  maccatalyst-check:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Install MacCatalyst Workload
+        run: dotnet workload install maui-maccatalyst
+
+      - name: Build MacCatalyst Head
+        run: dotnet build src/InkCanvas.MacCatalyst/InkCanvas.MacCatalyst.csproj -c Release -p:CodesignKey=-
+
+# Note: Optional Skia heads require additional workloads not enabled in this baseline workflow:
+# - InkCanvas.MacOS: dotnet workload install macos
+# - InkCanvas.Web:   dotnet workload install wasm-tools

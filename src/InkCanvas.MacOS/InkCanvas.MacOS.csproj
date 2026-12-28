@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Requires workload: dotnet workload install macos -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-macos</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <ApplicationTitle>InkCanvas</ApplicationTitle>
+    <ApplicationId>dev.ziaul.inkcanvas.macos</ApplicationId>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Platform.Maui.Skia.MacOS" Version="0.3.13-beta" />
+    <PackageReference Include="Platform.Maui.Skia.MacOS.Essentials" Version="0.3.13-beta" />
+    <PackageReference Include="Platform.Maui.Drawn.Skia" Version="0.1.0-beta.2" />
+    <PackageReference Include="Reactor.Maui" Version="5.0.0-beta.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InkCanvas.Core\InkCanvas.Core.csproj" />
+    <ProjectReference Include="..\InkCanvas.UI\InkCanvas.UI.csproj" />
+  </ItemGroup>
+</Project>
