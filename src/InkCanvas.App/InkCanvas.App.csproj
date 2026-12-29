@@ -1,0 +1,69 @@
+<Project Sdk="Platform.Maui.Web.Sdk/0.9.6-beta">
+  <PropertyGroup>
+    <!-- Single-project MAUI via Platform.Maui.Web.Sdk. Add net11.0-macos automatically once the macos workload is installed (or pass -p:IncludeMacOS=true). -->
+    <TargetFrameworks>net11.0-maccatalyst;net11.0-browser</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeMacOS)' == 'true' or Exists('/usr/local/share/dotnet/packs/Microsoft.macOS.Sdk.net11.0')">$(TargetFrameworks);net11.0-macos</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>InkCanvas.App</RootNamespace>
+    <ApplicationTitle>InkCanvas</ApplicationTitle>
+    <ApplicationId>dev.ziaul.inkcanvas</ApplicationId>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1848;CA1873</NoWarn>
+    <!-- Use Platform.Maui.Skia.Web + Platform.Maui.Drawn.Skia instead of the implicit DOM Platform.Maui.Web package. -->
+    <MauiWebImplicitPackageReference>false</MauiWebImplicitPackageReference>
+  </PropertyGroup>
+
+  <!-- Stock MAUI head (Mac Catalyst) -->
+  <PropertyGroup Condition="$(TargetFramework.EndsWith('-maccatalyst'))">
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <SupportedOSPlatformVersion>17.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifiers>maccatalyst-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <!-- Shiny Skia AppKit head (macOS) — requires: dotnet workload install macos -->
+  <PropertyGroup Condition="$(TargetFramework.EndsWith('-macos'))">
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+
+  <!-- Shiny Skia WebAssembly head (Browser) — requires: dotnet workload install wasm-tools -->
+  <PropertyGroup Condition="$(TargetFramework.EndsWith('-browser'))">
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+  </PropertyGroup>
+
+  <!-- Explicitly scope platform folders per TFM so Skia/AppKit/Browser/MacCatalyst sources never cross-compile. -->
+  <ItemGroup>
+    <Compile Remove="Platforms\**\*.cs" />
+    <None Remove="Platforms\**\*" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$(TargetFramework.EndsWith('-maccatalyst'))">
+    <Compile Include="Platforms\MacCatalyst\**\*.cs" />
+    <PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+    <PackageReference Include="Platform.Maui.Drawn" Version="0.1.0-beta.2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$(TargetFramework.EndsWith('-macos'))">
+    <Compile Include="Platforms\MacOS\**\*.cs" />
+    <BundleResource Include="Platforms\MacOS\Info.plist" LogicalName="Info.plist" />
+    <PackageReference Include="Platform.Maui.Skia.MacOS" Version="0.3.13-beta" />
+    <PackageReference Include="Platform.Maui.Skia.MacOS.Essentials" Version="0.3.13-beta" />
+    <PackageReference Include="Platform.Maui.Drawn.Skia" Version="0.1.0-beta.2" />
+  </ItemGroup>
+
+  <ItemGroup Condition="$(TargetFramework.EndsWith('-browser'))">
+    <Compile Include="Platforms\Browser\**\*.cs" />
+    <PackageReference Include="Platform.Maui.Skia.Web" Version="0.3.13-beta" />
+    <PackageReference Include="Platform.Maui.Web.Essentials" Version="0.9.6-beta" />
+    <PackageReference Include="Platform.Maui.Drawn.Skia" Version="0.1.0-beta.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Reactor.Maui" Version="5.0.0-beta.3" />
+    <ProjectReference Include="..\InkCanvas.Core\InkCanvas.Core.csproj" />
+  </ItemGroup>
+</Project>

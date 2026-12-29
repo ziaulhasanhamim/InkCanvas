@@ -21,6 +21,7 @@ Thumbs.db
 
 # Apple / Mobile
 *.app
+!src/InkCanvas.App/
 *.ipa
 *.dSYM
 *.apk
