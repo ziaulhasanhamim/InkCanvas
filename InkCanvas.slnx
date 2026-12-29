@@ -1,10 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/InkCanvas.Core/InkCanvas.Core.csproj" />
-    <Project Path="src/InkCanvas.UI/InkCanvas.UI.csproj" />
-    <Project Path="src/InkCanvas.MacCatalyst/InkCanvas.MacCatalyst.csproj" />
-    <Project Path="src/InkCanvas.MacOS/InkCanvas.MacOS.csproj" />
-    <Project Path="src/InkCanvas.Web/InkCanvas.Web.csproj" />
+    <Project Path="src/InkCanvas.App/InkCanvas.App.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/InkCanvas.Tests/InkCanvas.Tests.csproj" />
