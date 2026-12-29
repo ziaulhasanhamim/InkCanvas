@@ -1,0 +1,78 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: macOS (Skia)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "src/InkCanvas.App/InkCanvas.App.csproj",
+        "-f",
+        "net11.0-macos",
+        "-p:ValidateXcodeVersion=false"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run: macOS (Skia)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "src/InkCanvas.App/InkCanvas.App.csproj",
+        "-f",
+        "net11.0-macos",
+        "-p:ValidateXcodeVersion=false"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build: Browser (Wasm + Skia)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "src/InkCanvas.App/InkCanvas.App.csproj",
+        "-f",
+        "net11.0-browser"
+      ],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run: Browser (Wasm + Skia)",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "src/InkCanvas.App/InkCanvas.App.csproj",
+        "-f",
+        "net11.0-browser"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test: InkCanvas.Tests",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "test",
+        "tests/InkCanvas.Tests/InkCanvas.Tests.csproj",
+        "-c",
+        "Release"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

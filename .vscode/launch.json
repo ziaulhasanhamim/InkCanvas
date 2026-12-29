@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "InkCanvas (macOS Skia)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build: macOS (Skia)",
+      "program": "${workspaceFolder}/src/InkCanvas.App/bin/Debug/net11.0-macos/osx-arm64/InkCanvas.app/Contents/MacOS/InkCanvas.App",
+      "cwd": "${workspaceFolder}/src/InkCanvas.App",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    }
+  ]
+}
