@@ -29,29 +29,31 @@ A calm, drawn-surface code and text editor built with **MauiReactor 5** (`Reacto
 sudo dotnet workload install macos wasm-tools
 ```
 
-## Build & Test
+## Build & Run
 
 ```bash
 # Core + xUnit test suite (no MAUI workloads needed)
 dotnet test tests/InkCanvas.Tests/InkCanvas.Tests.csproj -c Release
 
-# Mac Catalyst target (stock MAUI + UseDrawnNative)
+# macOS AppKit Skia desktop app (builds full .app bundle; pass -p:ValidateXcodeVersion=false on Xcode 26.x)
+dotnet build src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-macos -p:ValidateXcodeVersion=false
+dotnet run --project src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-macos -p:ValidateXcodeVersion=false
+
+# WebAssembly Skia browser app (compiles & links libSkiaSharp.a + libHarfBuzzSharp.a)
+dotnet build src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-browser
+dotnet run --project src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-browser
+
+# Mac Catalyst target (requires Xcode 27.3 for native bundling/linking)
 dotnet build src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-maccatalyst -c Release -p:CodesignKey=-
-
-# macOS AppKit Skia target (requires macos workload)
-dotnet build src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-macos -c Release
-
-# WebAssembly Skia target (requires wasm-tools workload)
-dotnet build src/InkCanvas.App/InkCanvas.App.csproj -f net11.0-browser -c Release
 ```
 
 | Target | Status | Notes |
 | --- | --- | --- |
 | `InkCanvas.Core` (`net11.0`) | Built & tested (0 warnings, 0 errors) | Zero UI dependencies, `IsAotCompatible=true` |
 | `InkCanvas.Tests` (`net11.0`) | 27/27 passing | Covers buffer, undo/redo, find/replace, tokenizer, controller, file I/O |
-| `InkCanvas.App` (`net11.0-maccatalyst`) | C# compiled (0 warnings, 0 errors); bundle requires Xcode 27.3 | Local machine has Xcode 26.3; GitHub `macos-latest` has Xcode 26.6 |
-| `InkCanvas.App` (`net11.0-browser`) | Built (Debug, 0 errors); native Skia link needs `wasm-tools` | Run `sudo dotnet workload install wasm-tools` and build with `-p:WasmBuildNative=true` |
-| `InkCanvas.App` (`net11.0-macos`) | Auto-enabled when `macos` workload is installed | Run `sudo dotnet workload install macos` (or pass `-p:IncludeMacOS=true`) |
+| `InkCanvas.App` (`net11.0-macos`) | **Built full `.app` (0 warnings, 0 errors)** | Pass `-p:ValidateXcodeVersion=false` on Xcode 26.3 |
+| `InkCanvas.App` (`net11.0-browser`) | **Built full Wasm + Skia/HarfBuzz (0 warnings, 0 errors)** | Native `dotnet.native.wasm` linked with `wasm-tools` |
+| `InkCanvas.App` (`net11.0-maccatalyst`) | C# compiled; bundle requires Xcode 27.3 | Local Xcode 26.3 lacks MacCatalyst 27.0/27.2 UIKit types (`MT4162`) |
 
 ### `UseDrawnNative()` Keyboard Limitation
 

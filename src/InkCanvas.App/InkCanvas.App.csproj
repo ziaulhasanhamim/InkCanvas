@@ -1,8 +1,9 @@
 <Project Sdk="Platform.Maui.Web.Sdk/0.9.6-beta">
   <PropertyGroup>
-    <!-- Single-project MAUI via Platform.Maui.Web.Sdk. Add net11.0-macos automatically once the macos workload is installed (or pass -p:IncludeMacOS=true). -->
+    <!-- Single-project MAUI via Platform.Maui.Web.Sdk. -->
+    <!-- macOS AppKit and Browser Skia targets build & run locally; MacCatalyst requires Xcode 27.3 for bundling. -->
     <TargetFrameworks>net11.0-maccatalyst;net11.0-browser</TargetFrameworks>
-    <TargetFrameworks Condition="'$(IncludeMacOS)' == 'true' or Exists('/usr/local/share/dotnet/packs/Microsoft.macOS.Sdk.net11.0')">$(TargetFrameworks);net11.0-macos</TargetFrameworks>
+    <TargetFrameworks Condition="'$(IncludeMacOS)' == 'true' or Exists('/usr/local/share/dotnet/packs/Microsoft.macOS.Sdk.net11.0_27.3') or Exists('/usr/local/share/dotnet/packs/Microsoft.macOS.Sdk.net11.0_27.2')">$(TargetFrameworks);net11.0-macos</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>InkCanvas.App</RootNamespace>
     <ApplicationTitle>InkCanvas</ApplicationTitle>
@@ -49,7 +50,7 @@
 
   <ItemGroup Condition="$(TargetFramework.EndsWith('-macos'))">
     <Compile Include="Platforms\MacOS\**\*.cs" />
-    <BundleResource Include="Platforms\MacOS\Info.plist" LogicalName="Info.plist" />
+    <None Include="Platforms\MacOS\Info.plist" Link="Info.plist" />
     <PackageReference Include="Platform.Maui.Skia.MacOS" Version="0.3.13-beta" />
     <PackageReference Include="Platform.Maui.Skia.MacOS.Essentials" Version="0.3.13-beta" />
     <PackageReference Include="Platform.Maui.Drawn.Skia" Version="0.1.0-beta.2" />
